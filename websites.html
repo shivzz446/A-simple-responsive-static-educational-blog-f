@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EduBlog - Simple Learning</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#2563eb;
+      --green:#16a34a; 
+      --primary-dark:#134e2f;
+      --secondary:#db2777;
+      --bg:#f1f5f9;
+      --card:#ffffff;
+      --text:#334155;
+      --text-light:#64748b;
+      --border:#cbd5e1;
+      --header-link:#1f2937;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      font-family:'Plus Jakarta Sans',sans-serif;
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{ text-decoration:none; color:inherit; }
+
+    .wrap{ width:100%; max-width:1000px; margin:auto; padding:0 20px; min-height:80vh; }
+
+    header{ background:#fde047; padding:15px 0; border-bottom:1px solid var(--border); margin-bottom:30px; }
+    .header-content{ max-width:1000px; margin:auto; padding:0 20px; display:flex; justify-content:space-between; align-items:center; }
+    header strong{ font-size:24px; color:var(--text); font-weight:700; }
+    nav{ display:flex; gap:12px; align-items:center; }
+    nav a{ font-weight:600; color:var(--header-link); font-size:0.95rem; padding:4px 8px; border-radius:0; }
+    nav a:hover, nav a.active{ color:var(--header-link); }
+    nav a.btn{ background:var(--green); color:white; padding:6px 15px; border-radius:0; display:inline-block; }
+    nav a.btn:hover, nav a.btn:focus{ background:var(--primary-dark); color:white; }
+    nav a.btn.secondary{ background:#f97316; } 
+    nav a.btn.secondary:hover{ background:#b14a0f; }
+
+    .page{ display:none; }
+    .page.active{ display:block; }
+
+    .card{ background:var(--card); padding:24px; border-radius:0; border:1px solid var(--border); }
+
+ 
+    .hero{ background:var(--card); border-radius:0; display:flex; margin-bottom:40px; border:1px solid var(--border); overflow:hidden; }
+    .hero-text{ padding:60px 40px; flex:1; }
+    .hero-text h1{ font-size:2.5rem; margin:0 0 12px; }
+    .hero-text p{ font-size:1.1rem; color:var(--text-light); margin:0 0 20px; }
+    .hero-img{ flex:1; min-height:300px; }
+    .hero-img img{ width:100%; height:100%; object-fit:contain; display:block; border-radius:0; }
+
+    .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-bottom:40px; text-align:center; }
+    .card { margin:0; }
+
+    .about-container{ background:var(--card); padding:40px; border-radius:0; border:1px solid var(--border); display:flex; gap:40px; align-items:center; }
+    .about-container img{ width:100%; max-width:400px; border-radius:0; }
+
+    .blog-post{ background:var(--card); padding:18px; border-radius:0; border:1px solid var(--border); margin-bottom:20px; display:flex; gap:16px; align-items:flex-start; transition:background .15s ease, transform .08s ease; }
+    .blog-post:hover{ background:#fbfdff; transform:translateY(-2px); }
+    .blog-thumb{ width:100px; height:80px; object-fit:cover; border-radius:4px; flex-shrink:0; }
+    .post-content h3{ font-size:1.25rem; margin:0 0 6px; }
+    .post-content p{ color:var(--text-light); margin:0; }
+    a.blog-post{ color:inherit; }
+
+    .auth-container{
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:40px 0;
+    }
+
+    .auth-box{
+      width:100%;
+      max-width:420px;
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:28px;
+      border-radius:0;
+    }
+
+    .auth-box h2{ margin:0 0 12px; text-align:center; }
+    label{ display:block; font-weight:600; margin-top:12px; font-size:0.95rem; }
+    input[type="text"], input[type="email"], input[type="password"]{
+      width:100%;
+      padding:10px 12px;
+      margin-top:8px;
+      border:1px solid var(--border);
+      border-radius:0;
+      font-family:inherit;
+      font-size:1rem;
+    }
+
+    .btn-block{
+      width:100%;
+      display:inline-block;
+      margin-top:18px;
+      padding:10px 14px;
+      background:var(--green);
+      color:white;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      border-radius:0;
+    }
+    .btn-block:hover{ background:var(--primary-dark); }
+
+    .small-note{ font-size:0.9rem; color:var(--text-light); margin-top:8px; }
+
+    .error{ color:#b91c1c; font-size:0.9rem; margin-top:6px; display:none; }
+    .success{ color:#065f46; font-size:0.95rem; margin-top:10px; display:none; font-weight:600; text-align:center; }
+
+    footer{ text-align:center; padding:24px 0; color:var(--text-light); border-top:1px solid var(--border); margin-top:40px; font-size:0.9rem; }
+
+    .inline-link{ color:var(--primary); cursor:pointer; text-decoration:underline; display:inline-block; margin-top:10px; }
+
+    @media(max-width:768px){
+      .hero{ flex-direction:column-reverse; }
+      .hero-img{ height:200px; }
+      .grid{ grid-template-columns:1fr; }
+      .about-container{ flex-direction:column; gap:0; }
+      .blog-post{ flex-direction:row; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-content">
+      <strong>EduBlog</strong>
+      <nav>
+        <a href="#" class="navlink active" data-page="home">Home</a>
+        <a href="#" class="navlink" data-page="about">About</a>
+        <a href="#" class="navlink" data-page="blog">Blog</a>
+        <a href="#" class="navlink btn" data-page="login">Login</a>
+        <a href="#" class="navlink btn secondary" data-page="signup">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <section id="home" class="page active">
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Education for Everyone</h1>
+            <p>Simple concepts. Clear notes. Better grades. Start your learning journey with our curated study guides.</p>
+          </div>
+          <div class="hero-img">
+            <img src="main.png" alt="Learning">
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Easy Notes</h3>
+            <p>Simplified explanations for difficult topics.</p>
+          </div>
+          <div class="card">
+            <h3>Study Hacks</h3>
+            <p>Tips to memorize faster and focus better.</p>
+          </div>
+          <div class="card">
+            <h3>Exam Prep</h3>
+            <p>Strategies to ace your final exams.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="page">
+        <div class="about-container">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop" alt="About Us">
+          <div>
+            <h2>About EduBlog</h2>
+            <p>We understand that every learner has a unique pace and style, which is why our content is crafted to be flexible and adaptable. Whether you prefer quick summaries, detailed explanations, or step-by-step problem solutions, EduBlog provides multiple formats to support your needs.</p>
+          <p>Our goal is not only to help students score better in exams but also to build long-term understanding and confidence in key subjects. By combining clear explanations with practical examples, we make even the most challenging concepts easier to grasp.</p>
+<p>EduBlog also fosters a supportive learning environment where students can stay motivated, track their progress, and continue improving. As we grow, we remain committed to delivering reliable, student-focused educational resources that make learning a more engaging and enjoyable experience.</p>
+        </div>
+        </div>
+      </section>
+
+      <section id="blog" class="page">
+        <h2 style="margin-bottom:18px">Recent Articles</h2>
+
+
+        <a class="blog-post" href="https://www.crowdspring.com/blog/scientifically-proven-ways-improve-focus-concentration/" target="_blank" rel="noopener noreferrer">
+          <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=400&auto=format&fit=crop" class="blog-thumb" alt="Student studying with laptop">
+          <div class="post-content">
+            <h3>How to Stay Focused</h3>
+            <p>Struggling to concentrate? Here are 5 scientifically proven methods to improve your attention span. </p>
+            <p style="color: red;">Read More...</p>
+          </div>
+        </a>
+
+        <a class="blog-post" href="https://don.ac.uk/2025/05/top-8-study-revision-apps-for-students-in-2025/" target="_blank" rel="noopener noreferrer">
+          <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=400&auto=format&fit=crop" class="blog-thumb" alt="Study apps on phone and notebook">
+          <div class="post-content">
+            <h3>Top Study Apps for 2025</h3>
+            <p>We reviewed the best apps for organizing your schedule and taking notes to help students stay productive.</p>
+            <p style="color: red;">Read More...</p>
+          </div>
+        </a>
+
+        <a class="blog-post" href="https://www.edx.org/learn/algebra" target="_blank" rel="noopener noreferrer">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=400&auto=format&fit=crop" class="blog-thumb" alt="Books and classroom setting">
+          <div class="post-content">
+            <h3>Understanding Algebra</h3>
+            <p>A beginner's guide to mastering basic algebra concepts without the headache.</p>
+                        <p style="color: red;">Read More...</p>
+
+          </div>
+        </a>
+
+      </section>
+
+      <section id="login" class="page">
+        <div class="auth-container">
+          <div class="auth-box" role="form" aria-labelledby="loginTitle">
+            <h2 id="loginTitle">Login</h2>
+
+            <label for="loginEmail">Email address</label>
+            <input id="loginEmail" type="email" autocomplete="username" placeholder="Email" required>
+            <div id="loginEmailError" class="error" role="alert">Invalid email — only @gmail.com or @outlook.com are accepted.</div>
+            <div id="loginNotFound" class="error" role="alert" style="display:none;">Account not found.</div>
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" required>
+            <div id="loginPassError" class="error" role="alert">Incorrect password.</div>
+
+            <button id="doLoginBtn" class="btn-block" type="button">Login</button>
+
+            <div id="loginSuccessMsg" class="success" role="status">Login successful.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="signup" class="page">
+        <div class="auth-container">
+          <div class="auth-box" role="form" aria-labelledby="signupTitle">
+            <h2 id="signupTitle">Create Account</h2>
+
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text"  required>
+            <div id="nameError" class="error">Please enter your full name.</div>
+
+            <label for="signupEmail">Email address</label>
+            <input id="signupEmail" type="email"  required>
+            <div id="signupEmailError" class="error">Invalid email — only @gmail.com or @outlook.com are accepted.</div>
+            <div id="signupExistsError" class="error">An account already exists with this email. <span id="gotoLoginFromSignup" class="inline-link">Login</span></div>
+
+            <label for="signupPassword">Password</label>
+            <input id="signupPassword" type="password"  required>
+            <div id="signupPassError" class="error">Password must be at least 6 characters.</div>
+
+            <button id="doSignupBtn" class="btn-block" type="button">Create account</button>
+
+            <div id="signupSuccessMsg" class="success">Account created. Redirecting to login...</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('.navlink');
+
+    function showPage(id){
+      pages.forEach(p => p.classList.toggle('active', p.id === id));
+      navLinks.forEach(l => l.classList.toggle('active', l.dataset.page === id));
+      window.scrollTo(0,0);
+      hideAllMessages();
+    }
+
+    navLinks.forEach(l => l.addEventListener('click', e => {
+      e.preventDefault();
+      const page = l.dataset.page;
+      showPage(page);
+    }));
+
+    function hideAllMessages(){
+      
+      const loginEmailError = document.getElementById('loginEmailError');
+      const loginNotFound = document.getElementById('loginNotFound');
+      const loginPassError = document.getElementById('loginPassError');
+      const loginSuccessMsg = document.getElementById('loginSuccessMsg');
+      if(loginEmailError) loginEmailError.style.display = 'none';
+      if(loginNotFound) loginNotFound.style.display = 'none';
+      if(loginPassError) loginPassError.style.display = 'none';
+      if(loginSuccessMsg) loginSuccessMsg.style.display = 'none';
+
+      const nameError = document.getElementById('nameError');
+      const signupEmailError = document.getElementById('signupEmailError');
+      const signupExistsError = document.getElementById('signupExistsError');
+      const signupPassError = document.getElementById('signupPassError');
+      const signupSuccessMsg = document.getElementById('signupSuccessMsg');
+      if(nameError) nameError.style.display = 'none';
+      if(signupEmailError) signupEmailError.style.display = 'none';
+      if(signupExistsError) signupExistsError.style.display = 'none';
+      if(signupPassError) signupPassError.style.display = 'none';
+      if(signupSuccessMsg) signupSuccessMsg.style.display = 'none';
+    }
+
+    function validateEmailDomain(email){
+      if(!email) return false;
+      const re = /^[^\s@]+@(gmail|outlook)\.com$/i;
+      return re.test(email.trim());
+    }
+
+    function loadUsers(){
+      const raw = localStorage.getItem('eduUsers');
+      if(!raw) return [];
+      try { return JSON.parse(raw); } catch(e){ return []; }
+    }
+    function saveUsers(users){
+      localStorage.setItem('eduUsers', JSON.stringify(users));
+    }
+    function findUserByEmail(email){
+      const users = loadUsers();
+      return users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    }
+
+    const fullName = document.getElementById('fullName');
+    const signupEmail = document.getElementById('signupEmail');
+    const signupPassword = document.getElementById('signupPassword');
+    const doSignupBtn = document.getElementById('doSignupBtn');
+
+    if(doSignupBtn){
+      doSignupBtn.addEventListener('click', () => {
+        hideAllMessages();
+
+        const name = (fullName && fullName.value) ? fullName.value.trim() : '';
+        const email = (signupEmail && signupEmail.value) ? signupEmail.value.trim() : '';
+        const pass = (signupPassword && signupPassword.value) ? signupPassword.value : '';
+
+        let ok = true;
+        if(!name){
+          const el = document.getElementById('nameError'); if(el) el.style.display = 'block';
+          ok = false;
+        }
+        if(!validateEmailDomain(email)){
+          const el = document.getElementById('signupEmailError'); if(el) el.style.display = 'block';
+          ok = false;
+        }
+        if(findUserByEmail(email)){
+          const el = document.getElementById('signupExistsError'); if(el) el.style.display = 'block';
+          ok = false;
+        }
+        if(!pass || pass.length < 6){
+          const el = document.getElementById('signupPassError'); if(el) el.style.display = 'block';
+          ok = false;
+        }
+
+        if(!ok) return;
+
+        const users = loadUsers();
+        users.push({ name: name, email: email.toLowerCase(), password: pass, created: new Date().toISOString() });
+        saveUsers(users);
+
+        const success = document.getElementById('signupSuccessMsg');
+        if(success) success.style.display = 'block';
+
+        setTimeout(() => {
+          const le = document.getElementById('loginEmail');
+          if(le) le.value = email;
+          showPage('login');
+        }, 900);
+      });
+    }
+
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPassword = document.getElementById('loginPassword');
+    const doLoginBtn = document.getElementById('doLoginBtn');
+
+    if(doLoginBtn){
+      doLoginBtn.addEventListener('click', () => {
+        hideAllMessages();
+        const email = (loginEmail && loginEmail.value) ? loginEmail.value.trim() : '';
+        const pass = (loginPassword && loginPassword.value) ? loginPassword.value : '';
+
+        if(!validateEmailDomain(email)){
+          const el = document.getElementById('loginEmailError'); if(el) el.style.display = 'block';
+          return;
+        }
+
+        const user = findUserByEmail(email);
+        if(!user){
+          const el = document.getElementById('loginNotFound'); if(el) el.style.display = 'block';
+          return;
+        }
+
+        if(user.password !== pass){
+          const el = document.getElementById('loginPassError'); if(el) el.style.display = 'block';
+          return;
+        }
+
+        const s = document.getElementById('loginSuccessMsg');
+        if(s){ s.textContent = 'Login successful. Welcome, ' + (user.name || 'user') + '.'; s.style.display = 'block'; }
+
+        if(loginPassword) loginPassword.value = '';
+
+        setTimeout(() => {
+          showPage('home');
+        }, 900);
+      });
+    }
+
+    const gotoSignupFromLogin = document.getElementById('gotoSignupFromLogin');
+    if(gotoSignupFromLogin) gotoSignupFromLogin.addEventListener('click', () => showPage('signup'));
+
+    const gotoLoginFromSignup = document.getElementById('gotoLoginFromSignup');
+    if(gotoLoginFromSignup) gotoLoginFromSignup.addEventListener('click', () => {
+      const em = (signupEmail && signupEmail.value) ? signupEmail.value.trim() : '';
+      const le = document.getElementById('loginEmail'); if(le && em) le.value = em;
+      showPage('login');
+    });
+
+  
+    [fullName, signupEmail, signupPassword].forEach(el=>{
+      if(el) el.addEventListener('input', () => hideAllMessages());
+    });
+    [loginEmail, loginPassword].forEach(el=>{
+      if(el) el.addEventListener('input', () => hideAllMessages());
+    });
+
+   
+    window.addEventListener('load', () => showPage('home'));
+  </script>
+</body>
+</html>
